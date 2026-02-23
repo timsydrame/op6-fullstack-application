@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 public class ArticleResponse {
     private Long id;
     private String title;
+    private String content;
     private String authorName;
     private Long authorId;
     private String themeName;
