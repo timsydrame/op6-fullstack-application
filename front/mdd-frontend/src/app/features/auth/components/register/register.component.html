@@ -39,22 +39,26 @@
       </div>
 
       <div class="form-group">
-        <label for="password">Mot de passe</label>
-        <input
-          type="password"
-          id="password"
-          formControlName="password"
-          placeholder="Mot de passe"
-          [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
-        >
-        <div class="error-message" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
-          Le mot de passe doit contenir au moins 8 caractères
-        </div>
-      </div>
-
-      <div class="error-message" *ngIf="errorMessage">
-        {{ errorMessage }}
-      </div>
+  <label for="password">Mot de passe</label>
+  <input
+    type="password"
+    id="password"
+    formControlName="password"
+    [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+  >
+  <div class="error-message"
+    *ngIf="registerForm.get('password')?.hasError('required') && registerForm.get('password')?.touched">
+    Le mot de passe est obligatoire
+  </div>
+  <div class="error-message"
+    *ngIf="registerForm.get('password')?.hasError('minlength') && registerForm.get('password')?.touched">
+    Le mot de passe doit contenir au moins 8 caractères
+  </div>
+  <div class="error-message"
+  *ngIf="registerForm.get('password')?.hasError('pattern') && registerForm.get('password')?.touched">
+  Le mot de passe doit contenir : 1 chiffre, 1 minuscule, 1 majuscule et 1 caractère spécial (&#64;#$%^&+=!*)
+</div>
+</div>
 
       <button
         type="submit"

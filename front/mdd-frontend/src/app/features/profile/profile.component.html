@@ -37,21 +37,39 @@
             </div>
           </div>
 
-          <div class="success-message" *ngIf="successMessage">
-            {{ successMessage }}
-          </div>
+         <!-- NOUVEAU : Champ mot de passe -->
+<div class="form-group">
+  <label for="password">Mot de passe</label>
+  <input
+    type="password"
+    id="password"
+    formControlName="password"
+    placeholder="Laisser vide pour ne pas modifier"
+    [class.error]="profileForm.get('password')?.invalid && profileForm.get('password')?.touched"
+  >
+  <div class="error-message"
+  *ngIf="profileForm.get('password')?.hasError('pattern') && profileForm.get('password')?.touched">
+  Le mot de passe doit contenir : 1 chiffre, 1 minuscule, 1 majuscule et 1 caractère spécial (&#64;#$%^&+=!*)
+</div>
+</div>
 
-          <div class="error-message" *ngIf="errorMessage">
-            {{ errorMessage }}
-          </div>
+<!-- Messages success/error -->
+<div class="success-message" *ngIf="successMessage">
+  {{ successMessage }}
+</div>
 
-          <button
-            type="submit"
-            class="btn-save"
-            [disabled]="profileForm.invalid || isLoading"
-          >
-            {{ isLoading ? 'SAUVEGARDE...' : 'SAUVEGARDER' }}
-          </button>
+<div class="error-message" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+<!-- Bouton submit -->
+<button
+  type="submit"
+  class="btn-save"
+  [disabled]="profileForm.invalid || isLoading"
+>
+  {{ isLoading ? 'SAUVEGARDE...' : 'SAUVEGARDER' }}
+</button>
         </form>
 
         <button class="btn-logout" (click)="logout()">
