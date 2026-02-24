@@ -2,6 +2,7 @@ package com.openclassrooms.mdd_api.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -23,5 +24,9 @@ public class RegisterRequest {
 
     @NotBlank(message = "Le mot de passe est obligatoire")
     @Size(min = 8, max = 120, message = "Le mot de passe doit contenir au moins 8 caractères")
+    @Pattern(
+            regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!*]).*$",
+            message = "Le mot de passe doit contenir au moins un chiffre, une minuscule, une majuscule et un caractère spécial"
+    )
     private String password;
 }

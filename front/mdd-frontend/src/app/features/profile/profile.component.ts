@@ -42,6 +42,15 @@ export class ProfileComponent implements OnInit {
         currentUser?.email || '',
         [Validators.required, Validators.email],
       ],
+      password: [
+        '',
+        [
+          Validators.minLength(8),
+          Validators.pattern(
+            /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!*]).*$/,
+          ),
+        ],
+      ],
     });
   }
 
@@ -66,10 +75,36 @@ export class ProfileComponent implements OnInit {
       this.errorMessage = '';
       this.successMessage = '';
 
-      this.authService.updateUser(this.profileForm.value).subscribe({
+      const currentUser = this.authService.getCurrentUser();
+      const emailChanged = this.profileForm.value.email !== currentUser?.email;
+      const usernameChanged =
+        this.profileForm.value.username !== currentUser?.username;
+      const passwordChanged =
+        this.profileForm.value.password &&
+        this.profileForm.value.password.length > 0;
+
+      // Préparer la requête
+      const updateRequest: any = {
+        username: this.profileForm.value.username,
+        email: this.profileForm.value.email,
+      };
+
+      // N'envoyer le password que s'il est rempli
+      if (passwordChanged) {
+        updateRequest.password = this.profileForm.value.password;
+      }
+
+      this.authService.updateUser(updateRequest).subscribe({
         next: () => {
           this.isLoading = false;
-          this.successMessage = 'Profil mis à jour avec succès !';
+
+          // Déconnexion si email, username OU password modifié
+          if (emailChanged || usernameChanged || passwordChanged) {
+            alert('Profil mis à jour. Veuillez vous reconnecter.');
+            this.authService.logout();
+          } else {
+            this.successMessage = 'Profil mis à jour avec succès !';
+          }
         },
         error: (error) => {
           this.isLoading = false;
